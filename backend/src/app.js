@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { auth, requireAuth } from './auth.js';
 import { library } from './library.js';
 import { collections } from './collections.js';
-import { games, game } from './igdb.js';
+import { games, game } from './wiki.js';
 import { pool } from './database/pool.js';
 
 const app = express();

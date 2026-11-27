@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { pool, transaction, activity } from './database/pool.js';
 import { fail, id, text } from './errors.js';
-import { game } from './igdb.js';
+import { game } from './wiki.js';
 import { statistics } from './stats.js';
 
 export const library = Router();
@@ -34,7 +34,7 @@ export async function saveGame(db, g) {
       g.fechaLanzamiento,
       g.puntuacionApi,
       g.desarrolladora,
-      process.env.CATALOGO === 'omdb' ? 'omdb' : 'igdb',
+      process.env.CATALOGO || 'igdb',
     ],
   );
   return rows[0].idVideojuego;
